@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRAVEWAVE — Zombie Wave FPS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070a08'/%3E%3Cg stroke='%2386ff4d' stroke-width='3'%3E%3Cpath d='M16 4v9M16 19v9M4 16h9M19 16h9'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2' fill='%2386ff4d'/%3E%3C/svg%3E">
+<meta name="description" content="A browser FPS. Survive escalating waves of the undead.">
+<link rel="stylesheet" href="fonts/font.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div id="vignette"></div>
+  <div id="fps" class="hidden">-- FPS</div>
+
+  <div id="crosshair" aria-hidden="true">
+    <span class="ch-dot"></span>
+    <span class="ch-line ch-t"></span>
+    <span class="ch-line ch-b"></span>
+    <span class="ch-line ch-l"></span>
+    <span class="ch-line ch-r"></span>
+  </div>
+  <div id="hitmarker" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <div id="announcer"><div id="ann-main"></div><div id="ann-sub"></div></div>
+  <div id="countdown"></div>
+
+  <div id="wave-wrap">
+    <div id="wave-num">WAVE 01</div>
+    <div id="wave-remaining">REMAINING 00</div>
+  </div>
+
+  <div id="boss-bar" class="hidden">
+    <div id="boss-name">ABOMINATION</div>
+    <div id="boss-track"><div id="boss-fill"></div></div>
+  </div>
+
+  <div id="score-wrap">
+    <div id="score-label">SCORE</div>
+    <div id="score-num">0</div>
+  </div>
+
+  <div id="feed"></div>
+
+  <div id="hp-wrap">
+    <div id="hp-label">VITALS</div>
+    <div id="hp-track"><div id="hp-fill"></div></div>
+    <div id="hp-num">100</div>
+  </div>
+
+  <div id="ammo-wrap">
+    <div id="ammo-label">MK-4 CARBINE</div>
+    <div id="ammo-count"><span id="mag-num">30</span><span id="reserve-num">/ 150</span></div>
+    <div id="reload-hint" class="hidden">RELOAD [R]</div>
+  </div>
+
+  <div id="lock-hint" class="hidden">POINTER LOCK BLOCKED · MOUSE STILL AIMS · CLICK TO FIRE</div>
+
+  <!-- non-blocking upgrade picker between waves -->
+  <div id="upgrade-panel" class="hidden">
+    <div id="upgrade-head">
+      <span>SALVAGE · WAVE <b id="inter-wave">01</b></span>
+      <span>AUTO <b id="inter-timer-secs">30</b>s</span>
+    </div>
+    <div id="inter-timer-track"><div id="inter-timer-fill"></div></div>
+    <div id="cards"></div>
+    <div id="upgrade-foot">
+      <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to choose</span>
+      <button id="skip-upgrade" type="button">Skip</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MENU ============ -->
+<div id="menu">
+  <div class="fog-layer fog-a"></div>
+  <div class="fog-layer fog-b"></div>
+  <div class="scanlines"></div>
+
+  <header class="menu-top">
+    <div class="menu-tag">OUTPOST 13 // CONTAINMENT FAILED</div>
+  </header>
+
+  <section class="menu-hero">
+    <h1 class="logo">GRAVEWAVE</h1>
+    <p class="tagline">The horde comes in waves. Every wave hits harder.<br>
+    Hold the outpost. Nothing else matters.</p>
+    <button id="deploy" class="ts-button" type="button">&#9654;&nbsp; DEPLOY</button>
+    <div id="best-score"></div>
+  </section>
+
+  <section class="menu-cols">
+    <div class="menu-panel bestiary">
+      <h2>The Infected</h2>
+      <div class="beast-grid">
+        <article class="beast" data-type="walker">
+          <div class="beast-skull c-walker">&#9760;</div>
+          <h3>Shambler</h3>
+          <p>Standard issue corpse. Slow, relentless, never alone.</p>
+          <div class="beast-stats"><span>HP</span><i class="bar"><b style="width:34%"></b></i></div>
+          <div class="beast-stats"><span>SPD</span><i class="bar"><b style="width:26%"></b></i></div>
+          <div class="beast-stats"><span>DNG</span><i class="bar"><b style="width:22%"></b></i></div>
+          <div class="beast-wave">WAVE 1+</div>
+        </article>
+        <article class="beast" data-type="runner">
+          <div class="beast-skull c-runner">&#9760;</div>
+          <h3>Sprinter</h3>
+          <p>Turned mid-marathon. Fast, fragile, hunts in packs.</p>
+          <div class="beast-stats"><span>HP</span><i class="bar"><b style="width:20%"></b></i></div>
+          <div class="beast-stats"><span>SPD</span><i class="bar"><b style="width:92%"></b></i></div>
+          <div class="beast-stats"><span>DNG</span><i class="bar"><b style="width:20%"></b></i></div>
+          <div class="beast-wave">WAVE 2+</div>
+        </article>
+        <article class="beast" data-type="crawler">
+          <div class="beast-skull c-crawler">&#9760;</div>
+          <h3>Crawler</h3>
+          <p>Half a body, all teeth. Stays low — aim down.</p>
+          <div class="beast-stats"><span>HP</span><i class="bar"><b style="width:14%"></b></i></div>
+          <div class="beast-stats"><span>SPD</span><i class="bar"><b style="width:70%"></b></i></div>
+          <div class="beast-stats"><span>DNG</span><i class="bar"><b style="width:16%"></b></i></div>
+          <div class="beast-wave">WAVE 3+</div>
+        </article>
+        <article class="beast" data-type="spitter">
+          <div class="beast-skull c-spitter">&#9760;</div>
+          <h3>Spitter</h3>
+          <p>Lobs corrosive bile from range. Kill it before it lobs.</p>
+          <div class="beast-stats"><span>HP</span><i class="bar"><b style="width:30%"></b></i></div>
+          <div class="beast-stats"><span>SPD</span><i class="bar"><b style="width:22%"></b></i></div>
+          <div class="beast-stats"><span>DNG</span><i class="bar"><b style="width:46%"></b></i></div>
+          <div class="beast-wave">WAVE 3+</div>
+        </article>
+        <article class="beast" data-type="brute">
+          <div class="beast-skull c-brute">&#9760;</div>
+          <h3>Brute</h3>
+          <p>Wall of meat. Soaks bullets, folds car doors.</p>
+          <div class="beast-stats"><span>HP</span><i class="bar"><b style="width:86%"></b></i></div>
+          <div class="beast-stats"><span>SPD</span><i class="bar"><b style="width:18%"></b></i></div>
+          <div class="beast-stats"><span>DNG</span><i class="bar"><b style="width:78%"></b></i></div>
+          <div class="beast-wave">WAVE 4+</div>
+        </article>
+        <article class="beast" data-type="boss">
+          <div class="beast-skull c-boss">&#9760;</div>
+          <h3>Abomination</h3>
+          <p>Every 5th wave. Pray, then reload.</p>
+          <div class="beast-stats"><span>HP</span><i class="bar"><b style="width:100%"></b></i></div>
+          <div class="beast-stats"><span>SPD</span><i class="bar"><b style="width:30%"></b></i></div>
+          <div class="beast-stats"><span>DNG</span><i class="bar"><b style="width:100%"></b></i></div>
+          <div class="beast-wave">WAVE 5, 10, 15…</div>
+        </article>
+      </div>
+    </div>
+
+    <div class="menu-col-right">
+      <div class="menu-panel controls-panel">
+        <h2>Field Manual</h2>
+        <ul class="controls">
+          <li><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><em>Move</em></li>
+          <li><span><kbd>MOUSE</kbd></span><em>Aim</em></li>
+          <li><span><kbd>LMB</kbd></span><em>Fire (hold for auto)</em></li>
+          <li><span><kbd>RMB</kbd></span><em>Aim down sights</em></li>
+          <li><span><kbd>R</kbd></span><em>Reload</em></li>
+          <li><span><kbd>SHIFT</kbd></span><em>Sprint</em></li>
+          <li><span><kbd>SPACE</kbd></span><em>Jump</em></li>
+          <li><span><kbd>M</kbd></span><em>Mute</em></li>
+          <li><span><kbd>ESC</kbd></span><em>Pause</em></li>
+        </ul>
+      </div>
+
+      <div class="menu-panel settings-panel">
+        <h2>Calibration</h2>
+        <label class="setting">Mouse sensitivity <input type="range" id="sens-slider" min="1" max="10" step="1" value="3"></label>
+        <label class="setting">Volume <input type="range" id="vol-slider" min="0" max="10" step="1" value="6"></label>
+        <label class="setting setting-check"><input type="checkbox" id="fps-toggle"> Show FPS counter <kbd>F</kbd></label>
+        <p class="setting-note">Settings are saved on this device. Aiming works with arrow keys too, if pointer lock is unavailable.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="menu-footer">
+    <span>Runs entirely in your browser — no install, no server.</span>
+    <span>Best played on desktop with a mouse. Headshots pay double.</span>
+    <span class="credit">Made by thunthean</span>
+  </footer>
+</div>
+
+<!-- ============ PAUSE ============ -->
+<div id="pause" class="screen hidden">
+  <div class="screen-inner">
+    <div class="screen-eyebrow">TRANSMISSION PAUSED</div>
+    <h2 class="screen-title">Catch your breath</h2>
+    <div class="btn-row">
+      <button id="btn-resume" class="ts-button" type="button">Resume</button>
+      <button id="btn-quit" class="btn-ghost" type="button">Abandon run</button>
+    </div>
+    <p class="screen-sub" style="margin:1.4rem 0 0">Click anywhere or press <kbd>ESC</kbd> to resume.</p>
+  </div>
+</div>
+
+<!-- ============ GAME OVER ============ -->
+<div id="gameover" class="screen hidden">
+  <div class="screen-inner">
+    <div class="screen-eyebrow red">SIGNAL LOST</div>
+    <h2 class="screen-title red">You were overrun</h2>
+    <div id="go-newbest" class="hidden">NEW BEST</div>
+    <div class="go-stats">
+      <div class="go-stat"><b id="go-wave">1</b><span>wave reached</span></div>
+      <div class="go-stat"><b id="go-kills">0</b><span>kills</span></div>
+      <div class="go-stat"><b id="go-head">0</b><span>headshots</span></div>
+      <div class="go-stat"><b id="go-acc">0%</b><span>accuracy</span></div>
+      <div class="go-stat"><b id="go-score">0</b><span>final score</span></div>
+      <div class="go-stat"><b id="go-best">0</b><span>best score</span></div>
+    </div>
+    <div class="btn-row">
+      <button id="btn-again" class="ts-button" type="button">Redeploy</button>
+      <button id="btn-menu" class="btn-ghost" type="button">Main menu</button>
+    </div>
+  </div>
+</div>
+
+<div id="deathfade"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

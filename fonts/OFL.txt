@@ -1,0 +1,20 @@
+GRAVEWAVE uses two font families, both licensed under the
+SIL Open Font License, Version 1.1 (OFL-1.1):
+
+- Nosifer           by Typomondo
+- Chakra Petch      by Cadson Demak
+
+The woff2 files in this folder are unmodified subsets of those fonts,
+downloaded from Google Fonts.
+
+Full license text: https://openfontlicense.org/open-font-license-official-text/
+or see the "OFL.txt" shipped with each family on Google Fonts:
+https://fonts.google.com/specimen/Nosifer
+https://fonts.google.com/specimen/Chakra+Petch
+
+Copyright (c) 2012-2018, The Chakra Petch Project Authors (cadsondemak)
+Copyright (c) 2012, Typomondo (typomondo@gmail.com), with Reserved Font
+Name "Nosifer".
+
+The OFL permits use, study, modification and redistribution, provided the
+fonts are not sold by themselves and reserved names are respected.
