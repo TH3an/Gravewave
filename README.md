@@ -4,6 +4,7 @@
 
 A browser zombie-wave FPS. Hold outpost 13 against escalating waves of the undead.
 
+<<<<<<< HEAD
 ## Screenshots
 
 **Main menu** — bestiary, field manual and calibration
@@ -21,6 +22,8 @@ A browser zombie-wave FPS. Hold outpost 13 against escalating waves of the undea
 **Karambit equipped** — the secondary melee weapon
 
 ![Karambit](screenshots/knife.png)
+=======
+>>>>>>> 49bb7f8393a71ee79aa27f32c058ab8dd7a39fcf
 
 ## Play
 
