@@ -2,7 +2,6 @@
 
 A browser zombie-wave FPS. Hold outpost 13 against escalating waves of the undead.
 
-**Made by thunthean**
 
 ## Play
 
