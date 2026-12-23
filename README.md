@@ -1,7 +1,5 @@
 <p align="center"><img src="screenshots/logo.png" alt="GRAVEWAVE"></p>
 
-<p align="center"><strong>Made by thunthean</strong></p>
-
 A browser zombie-wave FPS. Hold outpost 13 against escalating waves of the undead.
 
 ## Screenshots
