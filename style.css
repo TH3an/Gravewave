@@ -178,6 +178,8 @@ kbd{
 .c-walker{ color:#8fb56a; } .c-runner{ color:#e05d4a; }
 .c-crawler{ color:#b3c24f; } .c-spitter{ color:#cbff4d; }
 .c-brute{ color:#a34a3a; } .c-boss{ color:#b06ad8; }
+.c-screamer{ color:#ff88aa; } .c-stalker{ color:#88ffee; }
+.c-bloater{ color:#ffcc44; }
 .beast h3{ font-size:.9rem; letter-spacing:.14em; text-transform:uppercase; margin-bottom:.35rem; }
 .beast p{ font-size:.74rem; color:var(--ink-dim); line-height:1.5; min-height:2.2em; margin-bottom:.6rem; }
 .beast-stats{

@@ -1,8 +1,26 @@
-# GRAVEWAVE
+<p align="center"><img src="screenshots/logo.png" alt="GRAVEWAVE" width="720"></p>
+
+<p align="center"><strong>Made by thunthean</strong></p>
 
 A browser zombie-wave FPS. Hold outpost 13 against escalating waves of the undead.
 
-**Made by thunthean**
+## Screenshots
+
+**Main menu** — bestiary, field manual and calibration
+
+![Main menu](screenshots/menu.png)
+
+**Mid-wave gameplay** — wave counter, vitals and ammo HUD
+
+![Gameplay](screenshots/gameplay.png)
+
+**Between waves** — pick an upgrade without stopping the fight (auto-selects after 30 s)
+
+![Upgrade picker over gameplay](screenshots/upgrade.png)
+
+**Karambit equipped** — the secondary melee weapon
+
+![Karambit](screenshots/knife.png)
 
 ## Play
 
